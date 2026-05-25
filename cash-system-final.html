@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>منظومة التحويل الذكية والمريحة</title>
+    <style>
+        :root {
+            --bg: #0f172a;          /* خلفية ليلية داكنة مريحة جداً للعين */
+            --card: #1e293b;        /* لون الصناديق داكن متناسق */
+            --text-main: #f8fafc;   /* نصوص بيضاء واضحة */
+            --text-muted: #94a3b8;  /* نصوص توضيحية رمادية */
+            --primary: #38bdf8;     /* أزرق سماوي مريح */
+            --danger: #ef4444;      /* أحمر واضح للعمليات التي تخصم من المحل */
+            --success: #22c55e;     /* أخضر واضح للعمليات التي تدخل للمحل */
+            --radius: 16px;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent; 
+        }
+        
+        body { 
+            background: var(--bg); 
+            margin: 0; 
+            padding: 12px; 
+            color: var(--text-main); 
+            direction: rtl; 
+        }
+        
+        .wrapper { max-width: 460px; margin: 0 auto; }
+        
+        header { text-align: center; padding: 10px 0; margin-bottom: 15px; }
+        header h1 { font-size: 20px; margin: 0; color: var(--primary); font-weight: bold; }
+        header p { font-size: 11px; color: var(--text-muted); margin: 5px 0 0 0; }
+
+        /* الصناديق الثلاثة الكبيرة بالأعلى */
+        .boxes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+        .box-card { 
+            background: var(--card); 
+            padding: 14px 6px; 
+            border-radius: var(--radius); 
+            text-align: center; 
+            border: 1px solid #334155; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2); 
+        }
+        .box-card h3 { font-size: 12px; margin: 0 0 6px 0; color: var(--text-muted); font-weight: 600; }
+        .box-num { font-size: 13px; font-weight: bold; color: var(--text-main); word-break: break-all; }
+        
+        .box-transfer { background: #064e3b; border-color: #059669; }
+        .box-transfer .box-num { color: #4ade80; }
+
+        /* أزرار التحكم الكبيرة للهاتف */
+        .nav-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 25px; }
+        .btn-main { 
+            padding: 18px 10px; 
+            border: none; 
+            border-radius: var(--radius); 
+            color: white; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.1s;
+        }
+        .btn-main:active { transform: scale(0.96); }
+        .btn-withdraw { background: var(--danger); }
+        .btn-deposit { background: var(--success); }
+        .btn-main small { font-size: 10px; font-weight: normal; opacity: 0.85; line-height: 1.3; }
+
+        /* نافذة إدخال البيانات المنبثقة التلقائية */
+        .form-panel { 
+            background: var(--card); 
+            padding: 18px; 
+            border-radius: var(--radius); 
+            border: 1px solid #334155; 
+            margin-bottom: 20px; 
+            display: none; 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+        .form-title { font-size: 15px; font-weight: bold; margin: 0 0 14px 0; padding-bottom: 8px; border-bottom: 1px solid #334155; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 12px; margin-bottom: 6px; color: var(--text-muted); }
+        .form-group label small { display: block; font-size: 10px; color: var(--primary); margin-top: 2px; }
+        
+        .form-input { 
+            width: 100%; 
+            padding: 12px; 
+            border: 1px solid #475569; 
+            border-radius: 8px; 
+            font-size: 15px; 
+            background: #1e293b; 
+            color: white;
+            outline: none;
+        }
+        .form-input:focus { border-color: var(--primary); background: #0f172a; }
+        select.form-input { appearance: none; -webkit-appearance: none; }
+        
+        .btn-submit { width: 100%; padding: 12px; border: none; border-radius: 8px; color: white; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+
+        /* جدول نهاية اليوم المالي الملون والمميز جداً */
+        .report-panel { 
+            background: #0c4a6e; 
+            border: 1px solid #0284c7; 
+            padding: 16px; 
+            border-radius: var(--radius); 
+            margin-bottom: 25px; 
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .report-panel h2 { font-size: 14px; margin: 0 0 12px 0; color: #38bdf8; border-bottom: 1px dashed #0284c7; padding-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+        .report-item { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; font-weight: bold; padding: 4px 0; }
+        .report-value { color: #fca5a5; font-size: 14px; }
+
+        /* سجل العمليات */
+        .history-panel { background: var(--card); border-radius: var(--radius); padding: 16px; border: 1px solid #334155; }
+        .history-panel h2 { font-size: 14px; margin: 0 0 12px 0; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+        .log-container { display: flex; flex-direction: column; gap: 8px; }
+        .log-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px; 
+            background: #111827; 
+            border-radius: 8px; 
+            font-size: 13px; 
+            border-right: 4px solid #475569; 
+        }
+        .log-withdraw { border-right-color: var(--danger); }
+        .log-deposit { border-right-color: var(--success); }
+        .btn-del { background: none; border: none; color: var(--danger); font-size: 12px; cursor: pointer; padding: 4px; font-weight: bold; }
+        
+        .reset-container { text-align: center; margin-top: 20px; }
+        .btn-reset { background: none; border: none; color: #64748b; font-size: 11px; text-decoration: underline; cursor: pointer; }
+    </style>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+<div class="wrapper">
+    <header>
+        <h1>📱 منظومة إدارة نقدية المحل الذكية</h1>
+        <p>الوضع الليلي الآمن - مزامنة سحابية فورية ومحمية ☁️</p>
+    </header>
+
+    <div class="boxes-grid">
+        <div class="box-card">
+            <h3>📱 صندوق النقالات</h3>
+            <div class="box-num" id="show-phones">0 د.ع</div>
+        </div>
+        <div class="box-card">
+            <h3>🔌 الاكسسوارات</h3>
+            <div class="box-num" id="show-accessories">0 د.ع</div>
+        </div>
+        <div class="box-card box-transfer">
+            <h3>💰 صندوق التحويلات</h3>
+            <div class="box-num" id="show-transfers">0 د.ع</div>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="btn-main btn-withdraw" onclick="initForm('withdraw')">
+            <span>📥 زبون سحب كاش</span>
+            <small>(الزبون حول لبطاقتي الكي كارد وأنا أنطيه كاش من المحل)</small>
+        </button>
+        <button class="btn-main btn-deposit" onclick="initForm('deposit')">
+            <span>📤 زبون أودع كاش</span>
+            <small>(الزبون إنطاني كاش باليد وأنا حولت رصيد لبطاقته)</small>
+        </button>
+    </div>
+
+    <div class="form-panel" id="input-panel">
+        <h2 class="form-title" id="panel-title">إجراء عملية</h2>
+        <form id="action-form">
+            <input type="hidden" id="action-type">
+            
+            <div class="form-group">
+                <label for="amt-input">💵 المبلغ المطلوب تسجيله (د.ع):</label>
+                <input type="text" id="amt-input" class="form-input" inputmode="numeric" placeholder="أدخل المبلغ هنا (مثال: 100,000)" oninput="formatAmountDisplay(this)" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name-input">👤 اسم الشخص / الحساب:</label>
+                <input type="text" id="name-input" class="form-input" placeholder="اكتب اسم الزبون أو صاحب الفاتورة" required>
+            </div>
+
+            <div class="form-group" id="src-group">
+                <label for="src-input">
+                    📍 تحديد مصدر الكاش:
+                    <small>(من أين أخذت الفلوس المادية وسلمتها للزبون؟)</small>
+                </label>
+                <select id="src-input" class="form-input">
+                    <option value="phones">📱 من فلوس صندوق النقالات</option>
+                    <option value="accessories">🔌 من فلوس صندوق الاكسسوارات</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit" id="sub-btn">💾 حفظ العملية وتعديل الحسابات</button>
+        </form>
+    </div>
+
+    <div class="report-panel">
+        <h2>📊 تقرير تسوية نهاية اليوم (المطالبة المادية من صندوق التحويلات)</h2>
+        <div class="report-item">
+            <span>🔄 مطلوب إرجاع مبالغ إلى صندوق النقالات:</span>
+            <span class="report-value" id="rep-phones">0 د.ع</span>
+        </div>
+        <div class="report-item">
+            <span>🔄 مطلوب إرجاع مبالغ إلى صندوق الاكسسوارات:</span>
+            <span class="report-value" id="rep-accessories">0 د.ع</span>
+        </div>
+        <div style="font-size: 11px; color: #bae6fd; margin-top: 8px; text-align: center; line-height: 1.4;">
+            💡 (افتح "صندوق التحويلات" الكاش المتجمع، وخذ منه هذه المبالغ رجعها لمكانها الأصلي لكي تتجنب أي تضارب أو نقص مالي مع شريكك)
+        </div>
+    </div>
+
+    <div class="history-panel">
+        <h2>📝 سجل حركة العمليات الحالية اليوم</h2>
+        <div class="log-container" id="log-container"></div>
+        
+        <div class="reset-container">
+            <button onclick="clearSystem()" class="btn-reset">🧼 تصفير وإغلاق يومية العمل بالكامل</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // إعدادات قاعدة البيانات الخاصة بك
+    const firebaseConfig = {
+        apiKey: "AIzaSyBpt495yhuoTbjunCLIFCF_8c1NesxZHWs",
+        authDomain: "shopweb-3466b.firebaseapp.com",
+        databaseURL: "https://shopweb-3466b-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "shopweb-3466b",
+        storageBucket: "shopweb-3466b.firebasestorage.app",
+        messagingSenderId: "41811528812",
+        appId: "1:41811528812:web:618f240f8106f218a8dc49",
+        measurementId: "G-TQM29P5JMZ"
+    };
+
+    // تشغيل الـ Firebase
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    
+    // عزل النظام بالكامل داخل فرع منفصل ومستقل لمنع الاختلاط مع المواقع الأخرى
+    const dbRef = db.ref("transfer_system_v3");
+
+    let state = { phones: 0, accessories: 0, transfers: 0 };
+    let logs = [];
+
+    // جلب البيانات فورا عند فتح الصفحة والإنصات لأي تغيير بشكل حي وسريع
+    dbRef.on('value', function(snapshot) {
+        const data = snapshot.val();
+        if (data) {
+            if (data.state) state = data.state;
+            if (data.logs) {
+                // تحويل الكائن القادم من الفايربيس إلى مصفوفة مرتبة تنازلياً حسب الوقت
+                logs = Object.values(data.logs).sort((a, b) => b.id - a.id);
+            } else {
+                logs = [];
+            }
+        } else {
+            state = { phones: 0, accessories: 0, transfers: 0 };
+            logs = [];
+        }
+        render();
+    });
+
+    // دالة تقوم بإضافة الفواصل تلقائياً للرقم أثناء الكتابة بلوحة المفاتيح
+    function formatAmountDisplay(input) {
+        let value = input.value.replace(/,/g, '');
+        value = value.replace(/[^0-9]/g, '');
+        if (value) {
+            input.value = parseInt(value).toLocaleString('en-US');
+        } else {
+            input.value = '';
+        }
+    }
+
+    function initForm(type) {
+        const panel = document.getElementById('input-panel');
+        const title = document.getElementById('panel-title');
+        const srcGroup = document.getElementById('src-group');
+        const subBtn = document.getElementById('sub-btn');
+        
+        document.getElementById('action-type').value = type;
+        panel.style.display = "block";
+
+        document.getElementById('amt-input').value = "";
+        document.getElementById('name-input').value = "";
+
+        if(type === 'withdraw') {
+            title.innerText = "📥 تسجيل عملية: زبون سحب كاش (حول لبطاقتك)";
+            title.style.color = "var(--danger)";
+            srcGroup.style.display = "block";
+            subBtn.style.background = "var(--danger)";
+        } else {
+            title.innerText = "📤 تسجيل عملية: زبون أودع كاش (حولت لبطاقته)";
+            title.style.color = "var(--success)";
+            srcGroup.style.display = "none"; 
+            subBtn.style.background = "var(--success)";
+        }
+        
+        panel.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('amt-input').focus();
+    }
+
+    document.getElementById('action-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const type = document.getElementById('action-type').value;
+        const rawAmount = document.getElementById('amt-input').value.replace(/,/g, '');
+        const amt = parseInt(rawAmount);
+        const personName = document.getElementById('name-input').value.trim() || "بدون اسم";
+        const src = document.getElementById('src-input').value;
+        const time = new Date().toLocaleTimeString('ar-IQ', {hour: '2-digit', minute:'2-digit'});
+
+        if (isNaN(amt) || amt <= 0) {
+            alert("يرجى إدخال مبلغ صحيح");
+            return;
+        }
+
+        // إنشاء معرف فريد للعملية
+        const txId = Date.now();
+        let newLog = {};
+
+        if(type === 'withdraw') {
+            state[src] -= amt;
+            const srcName = src === 'phones' ? 'النقالات 📱' : 'الاكسسوارات 🔌';
+            newLog = { id: txId, type, amt, txt: `تم أخذ الكاش ماديّاً من صندوق [ ${srcName} ]`, person: personName, time, src };
+        } else {
+            state.transfers += amt;
+            newLog = { id: txId, type, amt, txt: `تم استلام الكاش ووضعه في [ صندوق التحويلات 💰 ]`, person: personName, time };
+        }
+
+        // حفظ مباشر إلى الفايربيس (تحديث الصناديق وإضافة العملية للسجل)
+        dbRef.child("state").set(state);
+        dbRef.child("logs").child(txId).set(newLog);
+
+        document.getElementById('input-panel').style.display = "none";
+    });
+
+    function deleteItem(id) {
+        if(confirm("⚠️ تنبيه مالي: هل أنت متأكد من حذف هذه العملية؟ سيقوم النظام بعكس وحذف أثرها المالي فوراً لمنع الغلط.")) {
+            // البحث عن العملية محلياً لعكس أثرها المالي أولاً
+            const target = logs.find(l => l.id === id);
+            if (target) {
+                if(target.type === 'withdraw') {
+                    state[target.src] += target.amt;
+                } else {
+                    state.transfers -= target.amt;
+                }
+                
+                // تحديث قاعدة البيانات وحذف السجل المالي المعين
+                dbRef.child("state").set(state);
+                dbRef.child("logs").child(id).remove();
+            }
+        }
+    }
+
+    function render() {
+        document.getElementById('show-phones').innerText = state.phones.toLocaleString() + " د.ع";
+        document.getElementById('show-accessories').innerText = state.accessories.toLocaleString() + " د.ع";
+        document.getElementById('show-transfers').innerText = state.transfers.toLocaleString() + " د.ع";
+
+        const needPhones = state.phones < 0 ? Math.abs(state.phones) : 0;
+        const needAcc = state.accessories < 0 ? Math.abs(state.accessories) : 0;
+
+        document.getElementById('rep-phones').innerText = needPhones.toLocaleString() + " د.ع";
+        document.getElementById('rep-accessories').innerText = needAcc.toLocaleString() + " د.ع";
+
+        const container = document.getElementById('log-container');
+        container.innerHTML = "";
+
+        if(logs.length === 0) {
+            container.innerHTML = "<div style='text-align:center; color:var(--text-muted); font-size:12px; padding:15px;'>📭 لا توجد عمليات مسجلة في هذه اليومية حتى الآن.</div>";
+            return;
+        }
+
+        logs.forEach(l => {
+            const div = document.createElement('div');
+            div.className = `log-item log-${l.type}`;
+            const typeLabel = l.type === 'withdraw' ? '📥 سحب كاش' : '📤 استلام وإيداع';
+            const amtColor = l.type === 'withdraw' ? 'var(--danger)' : 'var(--success)';
+            const amtSign = l.type === 'withdraw' ? '-' : '+';
+            
+            div.innerHTML = `
+                <div>
+                    <div style="font-weight: bold; color: #f8fafc;">
+                        ${typeLabel} - <span style="color:var(--primary); font-size:13px;">👤 ${l.person}</span>
+                        <span style="color:var(--text-muted); font-size:10px; font-weight:normal; margin-right:5px;">🕒 ${l.time}</span>
+                    </div>
+                    <div style="color:var(--text-muted); font-size:11px; margin-top:3px;">${l.txt}</div>
+                </div>
+                <div style="text-align:left;">
+                    <div style="font-weight:bold; color:${amtColor}; font-size:14px;">${amtSign}${l.amt.toLocaleString()} د.ع</div>
+                    <button class="btn-del" onclick="deleteItem(${l.id})">❌ حذف</button>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function clearSystem() {
+        if(confirm("🛑 تحذير نهائي: هل قمت بتسوية المبالغ وتوزيع الكاش وتريد تصفير المنظومة لليوم الجديد؟ (سيتم مسح السجل نهائياً)")) {
+            // تفريغ وتصفير الفرع الخاص بهذا النظام بالكامل على قاعدة البيانات
+            dbRef.set({
+                state: { phones: 0, accessories: 0, transfers: 0 },
+                logs: null
+            });
+        }
+    }
+</script>
+
+</body>
+</html>
